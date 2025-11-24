@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felipe Canonici - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #e5e5e5;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 120px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #888;
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .tagline {
+            font-size: 24px;
+            color: #c5c5c5;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* About Section */
+        .about {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 48px;
+            margin-bottom: 80px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .about h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+
+        .about p {
+            font-size: 17px;
+            color: #b0b0b0;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        /* Services */
+        .services {
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease 0.3s backwards;
+        }
+
+        .services h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .service-card p {
+            font-size: 15px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* Projects */
+        .projects {
+            margin-bottom: 80px;
+        }
+
+        .projects h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 48px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .project {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 32px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .project:nth-child(2) { animation-delay: 0.4s; }
+        .project:nth-child(3) { animation-delay: 0.5s; }
+        .project:nth-child(4) { animation-delay: 0.6s; }
+        .project:nth-child(5) { animation-delay: 0.7s; }
+
+        .project:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .project h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 13px;
+            color: #c5c5c5;
+            font-weight: 500;
+        }
+
+        .project p {
+            font-size: 16px;
+            color: #a0a0a0;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .project-link:hover {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        .project-link::after {
+            content: '→';
+            margin-left: 8px;
+            font-size: 18px;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+            padding: 60px 0;
+            animation: fadeInUp 0.8s ease 0.8s backwards;
+        }
+
+        .contact h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .contact p {
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: #fff;
+            color: #0a0a0a;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #e5e5e5;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-info {
+            margin-top: 32px;
+            font-size: 15px;
+            color: #666;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .tagline {
+                font-size: 20px;
+            }
+
+            .about, .project {
+                padding: 32px 24px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header {
+                flex-direction: column;
+            }
+
+            .project-tag {
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Felipe Canonici</h1>
+            <p class="subtitle">Escritor | AI Conversational Designer | Copywriter</p>
+            <p class="tagline">Transformo ideias em textos estratégicos que conectam, engajam e constroem marcas — com criatividade, clareza e inteligência artificial.</p>
+        </header>
+
+        <!-- About -->
+        <section class="about">
+            <h2>Sobre</h2>
+            <p>Sou escritor, AI conversational designer e copywriter especializado em criar textos que unem profundidade, estratégia e função.</p>
+            <p>Minha abordagem combina sensibilidade narrativa com pensamento técnico: trabalho desde copywriting persuasivo e e-mail marketing até o desenvolvimento de agentes conversacionais com IA que possuem personalidade e propósito.</p>
+            <p>Tenho experiência em projetos com marcas espirituais, influenciadores digitais e iniciativas educacionais — sempre focado em identidade verbal, clareza narrativa e posicionamento estratégico.</p>
+        </section>
+
+        <!-- Services -->
+        <section class="services">
+            <h2>Serviços</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">✍️</span>
+                    <h3>Copywriting</h3>
+                    <p>Páginas de vendas, anúncios e landing pages com foco em conversão e persuasão estratégica.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">📧</span>
+                    <h3>E-mail Marketing</h3>
+                    <p>Campanhas, automações e sequências que conectam e geram resultados consistentes.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">📰</span>
+                    <h3>Newsletters</h3>
+                    <p>Conteúdo autoral, educativo e envolvente que constrói audiência e autoridade.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🤖</span>
+                    <h3>Agentes de IA</h3>
+                    <p>Design conversacional de chatbots e assistentes virtuais com personalidade e identidade de marca.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🎨</span>
+                    <h3>Escrita Criativa</h3>
+                    <p>Poesias, ensaios e conteúdo autoral para marcas que valorizam profundidade e originalidade.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🗣️</span>
+                    <h3>Identidade Verbal</h3>
+                    <p>Desenvolvimento de tom de voz, personas de marca e direcionamento de linguagem estratégica.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="projects">
+            <h2>Projetos</h2>
+
+            <div class="project">
+                <div class="project-header">
+                    <div>
+                        <h3>Newsletter: O Princípio do Subconsciente</h3>
+                        <span class="project-tag">Conteúdo Educativo</span>
+                    </div>
+                </div>
+                <p>Reflexão sobre como o subconsciente funciona como uma lei interior que responde às impressões que alimentamos. Exploro a ideia de viver como quem já é, transformar o futuro em direção (não em peso), e uso a metáfora de Rocket Man para representar a travessia silenciosa entre quem fomos e quem estamos nos tornando.</p>
+                <a href="https://docs.google.com/document/d/1lgGbKfDgVvKP1mZzeloF6sPm8DRzQoVBG1dxN0uiwbA/edit?usp=sharing" target="_blank" class="project-link">Ver projeto completo</a>
+            </div>
+
+            <div class="project">
+                <div class="project-header">
+                    <div>
+                        <h3>E-mail Marketing: Encontro de Fim de Ano</h3>
+                        <span class="project-tag">Marketing</span>
+                    </div>
+                </div>
+                <p>Campanha criada para astróloga promover evento online focado em alinhamento energético e tendências do próximo ciclo. Estrutura estratégica com assunto magnético, conexão emocional, entrega de valor claro e call-to-action direto — equilibrando sensibilidade espiritual com objetividade comercial.</p>
+                <a href="https://docs.google.com/document/d/1y5-cps1UzPhbkE-_F2w3FZsBgwS0yW9lNnRqavyMCas/edit?usp=sharing" target="_blank" class="project-link">Ver projeto completo</a>
+            </div>
+
+            <div class="project">
+                <div class="project-header">
+                    <div>
+                        <h3>Poema: Ruptura e Reconstrução</h3>
+                        <span class="project-tag">Escrita Autoral</span>
+                    </div>
+                </div>
+                <p>Trabalho autoral que explora processos de ruptura, reconstrução e identidade através de metáforas simbólicas e imagens sensoriais. Representa meu estilo profundo, sensível e narrativo — unindo atmosfera poética, introspecção e linguagem minimalista para traduzir transformações internas em palavras.</p>
+                <a href="https://docs.google.com/document/d/1VtZJeyUu5VmibANfL5S8AkfdAl27oRxJVVQ-IHAGxh8/edit?usp=sharing" target="_blank" class="project-link">Ver projeto completo</a>
+            </div>
+
+            <div class="project">
+                <div class="project-header">
+                    <div>
+                        <h3>Aurora: Agente Conversacional de IA</h3>
+                        <span class="project-tag">IA & Design Conversacional</span>
+                    </div>
+                </div>
+                <p>Agente conversacional projetada para atuar como guia espiritual poética, capaz de traduzir emoções em linguagem simbólica, intuitiva e acolhedora. Construção que une técnica de IA, design de personalidade, estrutura conversacional e escrita sensível — criando experiência humana, profunda e consciente.</p>
+                <a href="https://docs.google.com/document/d/1U5_WtttuAMQp24wxwWcgBiMu8EgfUBqQo85m7fxoPCw/edit?usp=sharing" target="_blank" class="project-link">Ver projeto completo</a>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact">
+            <h2>Vamos conversar?</h2>
+            <p>Disponível para projetos estratégicos, colaborações criativas e desenvolvimento de soluções com IA conversacional.</p>
+            <p class="contact-info">Brasil • Trabalho remoto</p>
+        </section>
+    </div>
+</body>
+</html>
